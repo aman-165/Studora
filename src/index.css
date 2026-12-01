@@ -233,7 +233,9 @@ a {
   }
 
   /* Charts and wide data blocks may scroll within themselves, not the page. */
-  :where(table, .recharts-wrapper, .recharts-responsive-container) {
+  /* Note: Do NOT apply max-width: 100% to .recharts-wrapper because Recharts
+     places it inside a 0x0 overflow:visible sizer div; 100% of 0px collapses charts to 0px. */
+  :where(table, .recharts-responsive-container) {
     max-width: 100%;
   }
 }
