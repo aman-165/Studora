@@ -1,80 +1,183 @@
-# EXAM TRACKER
+# STUDORA — Your Study Life, Organized
 
-**"Stay on Track. Never Fall Back."**
+**Plan smarter. Track your syllabus. Stay prepared before exam day.**
 
-EXAM TRACKER is an academic productivity platform built for students to organize their semester, track unit-by-unit syllabus completion, manage study tasks and schedules, monitor exam countdowns, run Pomodoro focus sessions, and prioritize high-risk subjects before exam day.
+STUDORA is a student academic productivity workspace for organizing semester subjects, tracking syllabus completion, planning study sessions, managing tasks and exams, and understanding study progress.
 
-## Tech Stack
+<p align="center">
+  <img src="public/branding/studora-logo.png" alt="STUDORA logo" width="360" />
+</p>
 
-- **Frontend:** React 19, Vite 7, React Router DOM, Tailwind CSS v4, Lucide React, Framer Motion, Recharts
+<p align="center">
+  <a href="https://studora-one.vercel.app/">Live Website</a> •
+  <a href="https://github.com/aman-165/Studora">GitHub Repository</a>
+</p>
+
+## Product Overview
+
+The following illustration summarizes the main areas of the STUDORA workspace. It is a documentation graphic based on the supplied application source and feature descriptions, **not a captured screenshot of a live or authenticated account**.
+
+<p align="center">
+  <img src="docs/screenshots/studora-feature-overview.svg" alt="Illustrative STUDORA workspace feature overview" width="100%" />
+</p>
+
+## What STUDORA Helps You Do
+
+- Organize a semester with subjects, units, and topics.
+- Track syllabus progress and topic confidence/difficulty.
+- Schedule spaced revisions at **+1, +3, +7, and +14 days**.
+- Manage tasks, assignments, and priorities.
+- Track upcoming exams and exam readiness.
+- Build daily or weekly study plans and adapt when sessions are missed.
+- Run focused Pomodoro sessions and review study history.
+- Explore study analytics, consistency, weak topics, and trends.
+- Store academic documents, syllabuses, notes, and exam papers in a learning library.
+- Back up data as JSON and export selected records as CSV from Settings.
+
+## Core Workspace Areas
+
+| Area | Purpose |
+|---|---|
+| Overview | Daily academic dashboard, recommendations, study plan, and priorities |
+| Subjects | Manage courses, syllabus structures, units, and topics |
+| Study Planner | Create and adapt daily/weekly study sessions |
+| Tasks | Organize assignments, revision work, and practice tasks |
+| Exams | Manage exam dates, countdowns, and readiness |
+| Focus | Run focus sessions and Pomodoro cycles |
+| Progress | Review study time, consistency, subject-level insights, and trends |
+| Learning Library | Upload and organize academic documents and materials |
+| History | Review completed study sessions |
+| Profile & Settings | Manage student details, preferences, notifications, themes, and exports |
+
+## Technology Stack
+
+- **Frontend:** React 19, Vite 7, React Router DOM 7
+- **Styling:** Tailwind CSS v4
+- **UI & Motion:** Lucide React, Framer Motion
+- **Charts:** Recharts
+- **Backend & Database:** Supabase (PostgreSQL and Row Level Security)
+- **Authentication:** Supabase Auth (email/password, remember-me persistence, password reset, protected routes)
+- **Document processing:** PDF.js, Mammoth, and JSZip
 - **Testing:** Vitest
-- **Backend & Database:** Supabase (PostgreSQL + Row Level Security)
-- **Authentication:** Supabase Auth (Email/Password signup, login, remember-me persistence, password reset, protected routes, auto-created profiles)
+- **Deployment:** Vercel
 
-## Key Features
+## Getting Started Locally
 
-- **Subjects & Syllabus Tracker:** Unit-and-topic breakdown, confidence & difficulty tracking, and `+1d / +3d / +7d / +14d` spaced revision scheduling.
-- **Exam Readiness & Countdowns:** Automated readiness scores combining syllabus coverage, confidence, and overdue tasks.
-- **Smart Study Planner & Pomodoro Timer:** Rule-based weekly study plan generator, unified Focus Timer session completion, and overdue/missed session alerts.
-- **Analytics, Notifications & Export:** Weakest-subject and trend insights, live in-app notification bell with customizable alert categories, `Ctrl/Cmd + K` quick-search command palette, and full JSON backup / CSV exports in **Settings**.
+### Requirements
 
-## Quick Start
+- Node.js (use a current LTS release)
+- npm
+- A Supabase project for authentication and persistent data
 
-### 1. Install Dependencies
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aman-165/Studora.git
+cd Studora
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 3. Configure environment variables
 
-Copy `.env.example` to `.env` and fill in your Supabase project credentials:
+Copy `.env.example` to `.env` and provide your own Supabase project values:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-### 3. Set Up & Migrate the Supabase Database
+`VITE_` variables are included in the browser bundle. Use only the Supabase publishable/anon key in the frontend. **Never expose a Supabase `service_role` key or AI provider secret in client-side code or commit secrets to Git.**
 
-Open the **SQL Editor** in your Supabase Dashboard and execute the versioned migrations in order (see [`supabase/migrations/README.md`](supabase/migrations/README.md) for verification queries and rollback notes):
+### 4. Set up the Supabase database
 
-1. [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) (idempotent baseline schema, RLS policies, and `handle_new_user` trigger — equivalent to [`supabase/schema.sql`](supabase/schema.sql))
-2. [`supabase/migrations/002_ownership_and_integrity.sql`](supabase/migrations/002_ownership_and_integrity.sql) (cross-user ownership triggers, `updated_at` triggers, `status`/`completed` sync, and `NOT VALID` check constraints)
-3. [`supabase/migrations/003_performance_indexes.sql`](supabase/migrations/003_performance_indexes.sql) (foreign-key and analytics indexes)
-4. [`supabase/migrations/004_spaced_revision.sql`](supabase/migrations/004_spaced_revision.sql) (spaced revision tracking columns and index on `public.topics`)
-5. [`supabase/migrations/005_integrity_and_audit_polish.sql`](supabase/migrations/005_integrity_and_audit_polish.sql) (`units.updated_at` trigger, `tasks(user_id, topic_id)` index, and safe constraint validation)
-6. [`supabase/migrations/006_question_bank_and_recall.sql`](supabase/migrations/006_question_bank_and_recall.sql) (Topic Question Bank `public.topic_questions` table, RLS, and `topics.recall_accuracy`)
-7. [`supabase/migrations/007_subject_archive.sql`](supabase/migrations/007_subject_archive.sql) (non-destructive subject/semester archive flags on `public.subjects`)
-8. [`supabase/migrations/008_ai_academic_structure.sql`](supabase/migrations/008_ai_academic_structure.sql) (Central Document Library `public.academic_documents`, `academic-docs` Storage policies, nested subtopics, course outcomes)
-9. [`supabase/migrations/009_question_provenance.sql`](supabase/migrations/009_question_provenance.sql) (question provenance `extracted` vs `ai_generated`)
-10. [`supabase/migrations/010_topic_study_materials.sql`](supabase/migrations/010_topic_study_materials.sql) (`public.topic_study_materials` notes, flashcards, formulas, summaries)
-11. [`supabase/migrations/011_quiz_attempts.sql`](supabase/migrations/011_quiz_attempts.sql) (`public.quiz_attempts` persistent quiz scoring)
+Run the consolidated setup script in the Supabase Dashboard SQL Editor:
 
-Or run the consolidated [`supabase/migrations/ALL_IN_ONE_SETUP.sql`](supabase/migrations/ALL_IN_ONE_SETUP.sql) script once on a fresh project.
+```text
+supabase/migrations/ALL_IN_ONE_SETUP.sql
+```
 
-### 4. Run Locally
+For an existing project or a migration-by-migration setup, follow [`supabase/migrations/README.md`](supabase/migrations/README.md) and apply the migrations in their documented order. The repository also includes [`supabase/schema.sql`](supabase/schema.sql) as the baseline schema.
+
+### 5. Configure the AI Edge Function (optional for remote AI processing)
+
+The repository includes the `academic-ai` Supabase Edge Function. Deploy it with the Supabase CLI:
+
+```bash
+supabase functions deploy academic-ai
+```
+
+Configure the required provider secret in Supabase Edge Function secrets, for example `GEMINI_API_KEY` or `OPENAI_API_KEY`. Do not add provider secrets to `.env` variables consumed by the browser. The code includes a local deterministic fallback for some flows when remote AI is unavailable or not configured.
+
+### 6. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 5. Run Tests
+Vite prints the local development URL in the terminal.
 
-```bash
-npm test
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create the production build |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run the Vitest test suite once |
+| `npm run test:watch` | Run Vitest in watch mode |
+
+## Deployment
+
+The live application is hosted at **[studora-one.vercel.app](https://studora-one.vercel.app/)**.
+
+For your own deployment:
+
+1. Import the GitHub repository into Vercel.
+2. Set the Supabase frontend environment variables in the Vercel project settings.
+3. Deploy the app using the Vite build configuration.
+4. In Supabase Authentication URL Configuration, allow the production domain and the `/reset-password` redirect route.
+5. Deploy and configure the `academic-ai` Edge Function only if remote AI document processing is required.
+
+The included `vercel.json` provides client-side route rewrites to `/index.html` and response security headers.
+
+## Security & Data Isolation
+
+The database uses Supabase Row Level Security (RLS), and the migrations include ownership/integrity safeguards for user-owned academic data. Review the SQL policies and migration notes before adapting the schema for another Supabase project. Keep private secrets in Supabase/Vercel server-side secret configuration, not in frontend variables.
+
+## Repository Structure
+
+```text
+Studora/
+├── public/                  # Public branding and static assets
+├── src/
+│   ├── components/          # Reusable UI components by feature
+│   ├── context/             # Authentication, timer, and toast providers
+│   ├── hooks/               # Shared React hooks
+│   ├── layouts/             # Public, auth, and dashboard layouts
+│   ├── lib/                 # App constants, navigation, Supabase client
+│   ├── pages/               # Public and protected application pages
+│   ├── routes/               # React Router configuration
+│   ├── services/             # Data access, analytics, planner, AI services
+│   ├── styles/               # Design tokens and style fixes
+│   └── utils/                # Planning, analytics, validation, and helpers
+├── supabase/
+│   ├── functions/            # Edge Functions
+│   ├── migrations/           # Ordered database migrations
+│   └── schema.sql            # Baseline schema
+├── .env.example
+├── vercel.json
+└── vite.config.js
 ```
 
-### 6. Build for Production
+## Project Ownership & License
 
-```bash
-npm run build
-npm run preview
-```
+**Proprietary — All Rights Reserved.** This repository is not released under an open-source license. No general permission is granted to copy, modify, redistribute, sublicense, or commercially use this project without prior written permission from the copyright holder. Third-party dependencies remain subject to their respective licenses and terms.
 
-## Deployment Notes
+---
 
-- `vercel.json` is included so client-side React Router routes rewrite cleanly to `/index.html` with HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
-- Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in your hosting provider's environment settings.
-- Deploy the AI Edge Function (`supabase functions deploy academic-ai`) and set `GEMINI_API_KEY` or `OPENAI_API_KEY` (plus optional comma-separated `ALLOWED_ORIGINS`) in Supabase Edge Function secrets for remote OCR and AI document intelligence. Local deterministic fallback remains available when offline or unconfigured.
-- In Supabase **Authentication -> URL Configuration**, add your production domain and `/reset-password` to the allowed Redirect URLs.
+<p align="center">Built to make semester planning clearer and study progress easier to act on.</p>
