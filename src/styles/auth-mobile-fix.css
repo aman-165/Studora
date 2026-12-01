@@ -1,0 +1,49 @@
+/* STUDORA authentication layout polish: consistent brand, spacing and responsive rhythm. */
+.fix-signup { min-height: 100svh; }
+.fix-auth-standard { min-height: 100svh; width: 100%; }
+.fix-auth-standard > div:first-child { max-width: 30rem; }
+.fix-auth-card { width: 100%; max-width: 28rem; }
+.fix-auth-card > .card, .fix-auth-card > section { width: 100%; }
+
+/* Login layout */
+.fix-login { min-height: 100svh; }
+.fix-login__main { min-height: 0; }
+.fix-login__form, .fix-login__support { width: 100%; max-width: 28rem; }
+.fix-login__footer { margin-top: 1.5rem; }
+
+/* Signup: the same brand mark treatment as login and reset pages. */
+.fix-signup__inner { min-height: 100svh; }
+.fix-signup__inner > header, .fix-signup__inner > div:first-child { min-height: 2.75rem; }
+.fix-signup__inner > header a:last-child, .fix-signup__inner > div:first-child a:last-child { flex-shrink: 0; }
+
+@media (min-width: 640px) {
+  .fix-auth-card { margin-top: 2.25rem; margin-bottom: 2.25rem; }
+  .fix-auth-standard > div:first-child { padding-inline: .25rem; }
+}
+
+@media (max-width: 639px) {
+  .fix-auth-standard { padding: .85rem .85rem 1rem; justify-content: flex-start; }
+  .fix-auth-standard > div:first-child { width: 100%; max-width: 100%; min-height: 2.75rem; }
+  .fix-auth-standard > div:first-child a { min-width: 0; }
+  .fix-auth-card { margin: 1.35rem auto 0; max-width: 100%; }
+  .fix-auth-card > div:not([role="alert"]) { gap: .9rem; }
+  .fix-auth-card .card { padding: 1.15rem; border-radius: 1.15rem; }
+  .fix-auth-card h1 { font-size: 1.35rem; line-height: 1.25; }
+  .fix-auth-card form { gap: .85rem; }
+  .fix-auth-standard > div:last-child { margin-top: 1.25rem; padding-bottom: .25rem; }
+
+  .fix-signup__inner { min-height: 100svh; padding: .85rem .85rem 1rem; }
+  .fix-signup__inner > div:first-child { align-items: center; gap: .65rem; }
+  .fix-signup__inner > div:first-child > a:last-child { max-width: 48%; padding: .35rem .15rem; font-size: .75rem; line-height: 1.35; text-align: right; }
+  .fix-signup section { width: 100%; }
+  .fix-signup .card { padding: 1.15rem; border-radius: 1.15rem; }
+  .fix-signup h1 { font-size: 1.4rem; line-height: 1.25; }
+  .fix-signup footer { margin-top: 1.25rem; }
+
+  .fix-login__main { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 1rem; padding-top: 1rem; padding-bottom: .75rem; }
+  .fix-login__form { max-width: 100%; }
+  .fix-login__form > div { gap: .85rem; }
+  .fix-login__support { margin-top: 0; }
+  .fix-login__support > div { padding: .85rem; }
+  .fix-login__footer { margin-top: auto; padding-top: .8rem; padding-bottom: .8rem; }
+}

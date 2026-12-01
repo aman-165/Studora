@@ -1,0 +1,33 @@
+{
+  "name": "exam-tracker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "EXAM TRACKER — Stay on Track. Never Fall Back. Academic productivity platform for students.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "framer-motion": "^14.14.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.81.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  }
+}
